@@ -11,3 +11,5 @@ A few questions:
 ## Better solution: Credit and Cash
 * problem with credit: who's owed a debt is taking on some risk
 * problem with cash: cash needs to be bootstrapped
+
+## The trouble with credit cards online
