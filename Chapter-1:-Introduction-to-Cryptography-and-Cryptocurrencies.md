@@ -13,3 +13,27 @@
 ***Property 1: Collision-resistance***: A hash function H is said to be collision resistant if it is infeasible to find two values, x and y, such that x != y, yet H(x)=H(y).
 * 找不到collision不代表没有，因为输入空间任意长，但输出空间定长
 * 检查输入空间平方根数量就能发现collision -- 生日悖论
+* 一个问题：对于任意hash function，有没有与之对应的找到collision的方法
+* 没有hash function被证明是collision-resistant的
+* 应用：message digest。如果两个文件的hash相同，就可以判定两个文件相同，可以检测拷贝中出现的错误和恶意修改
+
+***Property 2: Hiding***: if we are given the output of the hash function y = H(x), there is no feasible way to figure out what the input, x, was. 也就是知道哈希不可能推导出输入
+* 为了实现这个特征，x 必须非常离散，这样就不能通过看哈希来反推 x
+* 为了实现输入的离散，可以用一个高阶最小熵的输入r和x串联（记作r || x）: Given H(r || x) it is infeasible to find x
+* 应用：commitment，你挑选一个值msg，选一个高阶最小熵的nonce，哈希出一个值com。这个值必须具有collision-resist和hiding两个特性
+
+***Property 3: Puzzle friendliness""": function H 是 puzzle friendly 如果： 对于n-bit输出y来说，如果k是从一个有高阶最小熵的分布中选出的，就不可能在比2^n小得多的时间内确定输入x
+
+***SHA-256***: Bitcoin主要使用的哈希算法
+* 把接受固定长输入的哈希函数转换成接受任意长度输入的转换：Merkle-Damgard transform
+* 接受固定长的hash function被叫做compression function
+* 已经证明，如果compression function 是 collision resistant, 那相应的hash function 也是 collision resistant
+* Merkle-Damgard transform: 如果一个hash function接受固定输入m，输出长度n，就把文档分成m-n长的块，和initialization vector算出输出，然后一步一步接着往下算
+
+# 1.2 Hash pointers and data structures
+* Hash pointer就是一个指针，它指向的位置有下一个block的信息和信息的hash，可以证明信息是否被修改了
+* 用hash pointer的链表就已经是一个区块链了
+* 一个应用：tamper-evident log，可以探测信息是否被修改
+* 只要把第一个block之前的那个hash pointer藏好，攻击者就无法更改所有的hash pointer
+* 用了hash pointer 的二叉树叫做 merkle tree
+* hash pointer 必须用在有指针且无环的数据结构里
