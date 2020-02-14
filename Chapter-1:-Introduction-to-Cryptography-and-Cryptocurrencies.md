@@ -22,7 +22,7 @@
 * 为了实现输入的离散，可以用一个高阶最小熵的输入r和x串联（记作r || x）: Given H(r || x) it is infeasible to find x
 * 应用：commitment，你挑选一个值msg，选一个高阶最小熵的nonce，哈希出一个值com。这个值必须具有collision-resist和hiding两个特性
 
-***Property 3: Puzzle friendliness""": function H 是 puzzle friendly 如果： 对于n-bit输出y来说，如果k是从一个有高阶最小熵的分布中选出的，就不可能在比2^n小得多的时间内确定输入x
+***Property 3: Puzzle friendliness***: function H 是 puzzle friendly 如果： 对于n-bit输出y来说，如果k是从一个有高阶最小熵的分布中选出的，就不可能在比2^n小得多的时间内确定输入x
 
 ***SHA-256***: Bitcoin主要使用的哈希算法
 * 把接受固定长输入的哈希函数转换成接受任意长度输入的转换：Merkle-Damgard transform
@@ -52,3 +52,13 @@
   1. the signature algorithms are randomized, we therefore need a good source of randomness
   2. message size 可以签名的长度有限，所以不签文件签它的哈希
   3. 甚至还可以签hash pointer
+
+# 1.4 Public keys as identities
+***Decentralized identity management:*** Bitcoin用公钥的哈希来作为地址
+* 看起来匿名性很好，但是每个身份的行为可以被分析，进而分析出此人的真实身份
+
+# 1.5 A simple cryptocurrency
+* Goofycoin: 最简单的加密货币。两个规则：
+  1. 只有Goofy可以制造货币，且货币属于他：发币时Goofy生成一个ID，然后用他的私钥签名。ID+签名就是一个新的coin
+  2. 每个拥有coin的人都可以把它转给别人
+* Goofycoin有double spending问题
