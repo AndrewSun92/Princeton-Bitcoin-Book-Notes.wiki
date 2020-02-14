@@ -37,3 +37,18 @@
 * 只要把第一个block之前的那个hash pointer藏好，攻击者就无法更改所有的hash pointer
 * 用了hash pointer 的二叉树叫做 merkle tree
 * hash pointer 必须用在有指针且无环的数据结构里
+
+# 1.3 Digital signatures
+* Two properties:
+  1. only you can sign, but everyone else can varify its validation
+  2. tied to a particular document
+
+* 数字签名原理：
+  1. 首先生成： (sk,pk) := generateKeys(keysize)，指定签名长度就可以
+  2. 签名：sig := sign(sk,message), 拿私钥和信息生成签名
+  3. 验证：isvalid := verify(pk,message,sig)
+
+* ***Practical Concerns:***
+  1. the signature algorithms are randomized, we therefore need a good source of randomness
+  2. message size 可以签名的长度有限，所以不签文件签它的哈希
+  3. 甚至还可以签hash pointer
