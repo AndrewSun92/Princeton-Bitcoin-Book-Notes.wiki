@@ -19,4 +19,36 @@
   1. Consensus in general is hard since nodes might crash or be outright malicious
   2. peer-to-peer network has problems, not all pairs of nodes are conected to each other
   3. a lot of latency in the system because it's distributed all over the Internet
-* 
+
+***Bitcoin protocol must reach consensus in the face of two types of obstacles:***
+  1. Imperfections in the network
+  2. Deliberate attempts by some nodes to subvert the process
+
+* Latency 导致的问题：所有节点不能通过比较时间戳来达成共识，因为时间是不一样的
+* Fischer-Lynch-Paterson 证明，有的情况下只要有一个坏条件就不能达成共识
+* Paxos克服了以上问题，不过少数时候还是会导致失败
+* Bitcoin的共识算法现实中非常好用，比理论表现好，但是需要发展坚实的理论，才能预测看不到的问题，才能真正认可比特币的安全性和稳定性
+* Bitcoin打破了传统模型的哪些假设：
+  1. 引入"incentive"，只有货币可以，因为它保证人们有诚实的动机
+  2. Bitcoin拥抱随机性
+
+# 2.3 Consensus without identity using a block chain
+* 本章学习Bitcoin共识算法的技术细节
+* 匿名性是比特币与传统共识算法的一个不同之处，因为：
+  1. In a peer-to-peer network, there is no central authority to assign identities
+  2. pseudonymity is inherently a goal of Bitcoin
+* Bitcoin consensus algorithm:
+  1. New transactions are broadcast to all nodes
+  2. Each node collects new transactions into a block
+  3. In each round a random node gets to broadcast its block
+  4. Other nodes accept the block only if all transactions in it are valid(unspent, valid signatures)
+  5. Nodes express their acceptance of the block by including its hash in the next block they create
+* 证明为何上述共识算法可行：
+  1. 偷Bitcoin：不行，因为这样需要攻击者的node捏造一个转账，就需要伪造转账者的数字签名
+  2. Denial of service attack: 攻击者的节点拒绝记录某用户的转账，只要等另一个honest node 记录就可以了
+  3. Double spending attack: 纯使用共识算法来保证不会出现。六个确认还需要具体了解一下
+
+# 2.4 Incentives and proof of work
+* 问题：我们能使一个节点有诚实的动机吗？
+* 可以惩罚不诚实的节点吗？很难，因为匿名。可以奖励诚实记账的节点吗？不知道身份所以不能给现金，就给比特币吧
+
