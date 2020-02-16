@@ -51,4 +51,14 @@
 # 2.4 Incentives and proof of work
 * 问题：我们能使一个节点有诚实的动机吗？
 * 可以惩罚不诚实的节点吗？很难，因为匿名。可以奖励诚实记账的节点吗？不知道身份所以不能给现金，就给比特币吧
+* 比特币的奖励机制：
+  1. Block reward
+  2. Transaction fee(还没弄明白)
 
+***Mining and proof of work:***
+* Bitcoin使用hash puzzle实现proof of work：找到一个nounce，使得hash后的结果落在一个比输入范围小得多的空间
+* Hash puzzle必须有的三大特征：
+  1. Difficult to compute
+  2. Parameterizable cost 可变的开销，时间越长开销越大，target space越小，保证10分钟全世界产生一个区块的速度。如果你的算力很小，不仅算出一个block的时间很长，而且计算时间的方差也会很大。这会产生一系列影响
+  3. Trivial to verify
+* 比特币系统的安全性不是来自于p2p网络的完美，而是来自于区块链和共识算法
