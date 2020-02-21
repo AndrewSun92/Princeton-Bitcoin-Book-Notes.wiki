@@ -14,3 +14,6 @@
 * Script运行只有两个结果：成功无错误，或者script运行过程中出错，不会被接收进区块链
 * CHECKMULTISIG命令，非常强大，包括key数字n和阈值t。只要有t个签名有效就批准交易
 * multisignature命令有一个bug，因为修改开销太高就保留了，成为比特币的一个特性
+* P2SH基本上没看明白，需要后面再回头看看
+
+# 3.3 Applications of Bitcoin Scripts
