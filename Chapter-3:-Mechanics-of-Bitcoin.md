@@ -17,3 +17,15 @@
 * P2SH基本上没看明白，需要后面再回头看看
 
 # 3.3 Applications of Bitcoin Scripts
+
+# 3.4 Bitcoin blocks
+* 交易是成组放在block里面的，为什么？
+  1. 如果矿工要在每个交易上达成共识就太慢了，在区块上就好很多
+  2. block的hash chain比交易的hash chain短多了
+* a block consists of header data followed by a list of transactions arranged in a tree structure
+
+# The bitcoin network
+* Bitcoin network中每个节点都是等同的
+* 广播transaction的算法叫做flooding algorithm或gossip protocol
+* gossip protocol: 付款的node把transaction寄给所有它配对的node，每个node都检查是否接受并且传递这个transaction。如果一个node发现已经在它pool里了就不广播了，这样可以防止死循环
+* 每个transaction都有一个独特的hash，所以在pool里查找很快
